@@ -1,0 +1,12 @@
+/dist/
+/*.exe
+/*.zip
+*.test
+*.test.exe
+coverage.out
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+# The small deterministic cmd/mtr4win/resource_windows_*.syso files are source
+# build inputs and are intentionally tracked.

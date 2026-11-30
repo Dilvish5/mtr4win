@@ -1,0 +1,19 @@
+{
+  "numeric_version": [
+    0,
+    1,
+    5,
+    0
+  ],
+  "prerelease": true,
+  "strings": {
+    "CompanyName": "mtr4win contributors",
+    "FileDescription": "mtr4win - Network diagnostics, interpreted.",
+    "FileVersion": "0.1.5-preview",
+    "InternalName": "mtr4win",
+    "LegalCopyright": "Copyright (c) 2026 mtr4win contributors",
+    "OriginalFilename": "mtr4win.exe",
+    "ProductName": "mtr4win",
+    "ProductVersion": "0.1.5-preview"
+  }
+}

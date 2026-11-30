@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>mtr4win network path mark</title>
+  <rect x="15.36" y="15.36" width="225.28" height="225.28" rx="48.64" fill="#00736e"/>
+  <path d="M58.88 174.08V87.04L128 135.68L197.12 87.04V174.08" fill="none" stroke="#fff" stroke-width="14.08" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#97dfd4"><circle cx="58.88" cy="174.08" r="12.288"/><circle cx="197.12" cy="174.08" r="12.288"/></g>
+  <circle cx="128" cy="135.68" r="10.496" fill="#fff"/>
+</svg>

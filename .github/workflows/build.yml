@@ -1,0 +1,46 @@
+name: Test and build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - run: go test -race -count=1 ./...
+      - run: go vet ./...
+
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - run: go test -count=1 ./...
+      - name: Build portable packages
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - name: Native loopback smoke checks (Administrator)
+        shell: pwsh
+        run: ./scripts/smoke-windows.ps1 -Directory ./dist/windows-amd64 -SkipGui
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mtr4win-windows
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
